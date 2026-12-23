@@ -4,6 +4,7 @@ require(mclust)
 require(mcclust)
 require(mcclust.ext)
 #In the following path settings, please change them to your local paths.
+setwd("./Simulation/second simulation")
 sourceCpp("./hpcdp_function.cpp")
 sourceCpp("./sampling_pcdp.cpp")
 require(dirichletprocess)

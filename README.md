@@ -4,8 +4,8 @@ This repository contains the R and C++ code for _The Hierarchical Product Center
 
 ## C++ source files
 
-- `hpcdp_function.cpp` contains the hPCDP Gibbs samplers and supporting functions.
-- `sampling_pcdp.cpp` contains the PCDP and HDP samplers used for comparison.
+- `hpcdp_function.cpp` contains the hPCDP Gibbs samplers and supporting functions, some of which are adapted from the original PCDP implementation.
+- `sampling_pcdp.cpp` contains the PCDP and HDP samplers used for comparison. The PCDP code is taken from the [original implementation](https://github.com/adombowsky/clic).
 
 These files are written in C++ and use `Rcpp` and `RcppArmadillo` to interface with R. The sampling scripts compile and load the corresponding local C++ files through `Rcpp::sourceCpp()`.
 
@@ -44,7 +44,10 @@ Run from the repository root with group sizes `nj` and a two-column data matrix 
 
 ```r
 Rcpp::sourceCpp("Simulation/first simulation/hpcdp_function.cpp")
-
+set.seed(42)
+nj <- c(20, 15)
+z <- rep(c(-1, 1), length.out = sum(nj))
+X <- cbind(rnorm(sum(nj), z, 0.5), rnorm(sum(nj), -z, 0.6))
 fit <- grid_gibbs(
   n = nj, X = X,
   mu01 = 0, sigma01 = 1, mu02 = 0, sigma02 = 1,
@@ -52,7 +55,7 @@ fit <- grid_gibbs(
   a1 = 1, b1 = 1, a2 = 1, b2 = 1,
   K1 = 5, K2 = 5,
   rho_grid = seq(0.01, 100, by = 0.2),
-  R = 60000
+  R = 1000
 )
 ```
 
@@ -109,4 +112,4 @@ This application infers spatial and gene-expression partitions in two MERFISH ti
 
 - [`merfish_hpcdp_traceplot.R`](Real%20Application/code/merfish_hpcdp_traceplot.R): MCMC convergence diagnostics and chain runtime records.
 - [`merfish_rho_gamma_plot.R`](Real%20Application/code/merfish_rho_gamma_plot.R): posterior parameter summaries and plots; run after `merfish_hpcdp.R` in the same session.
-- [`merfish_truncation_check.R`](Real%20Application/code/merfish_truncation_check.R): truncation sensitivity of the expression-view partitions, summarized by view2 confusion heatmaps.
+- [`merfish_truncation_check.R`](Real%20Application/code/merfish_truncation_check.R) assesses sensitivity to the truncation levels.
