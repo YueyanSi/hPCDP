@@ -53,3 +53,17 @@ rsconnect/
 src/*.o
 src/*.so
 src/*.dll
+
+# C++ compiled files
+*.o
+*.obj
+*.so
+*.dll
+*.dylib
+*.exe
+*.a
+*.lib
+
+# Build directories
+build/
+cmake-build-*/
